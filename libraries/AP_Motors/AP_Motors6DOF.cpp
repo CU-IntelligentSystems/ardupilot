@@ -176,7 +176,16 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
         break;
 
     case SUB_FRAME_CUSTOM:
-        // Put your custom motor setup here
+        _frame_class_string = "CUSTOM_7THRUSTER";
+        //                 Motor #          Roll    Pitch   Yaw     Throttle Forward Lateral Test
+        add_motor_raw_6dof(AP_MOTORS_MOT_1,  1.0f,  -1.0f,   0,     -1.0f,   0,      0,     1); // front-right vertical
+        add_motor_raw_6dof(AP_MOTORS_MOT_2, -1.0f,  -1.0f,   0,     -1.0f,   0,      0,     2); // front-left  vertical
+        add_motor_raw_6dof(AP_MOTORS_MOT_3,  1.0f,   1.0f,   0,     -1.0f,   0,      0,     3); // rear-right  vertical
+        add_motor_raw_6dof(AP_MOTORS_MOT_4, -1.0f,   1.0f,   0,     -1.0f,   0,      0,     4); // rear-left   vertical
+        add_motor_raw_6dof(AP_MOTORS_MOT_5,  0,      0,     -1.0f,   0,      1.0f,   0,     5); // right side  horizontal (surge/yaw)
+        add_motor_raw_6dof(AP_MOTORS_MOT_6,  0,      0,      1.0f,   0,      1.0f,   0,     6); // left  side  horizontal (surge/yaw)
+        add_motor_raw_6dof(AP_MOTORS_MOT_7,  0,      0,      0.4f,   0,      0,      1.0f,  7); // center      horizontal (sway/yaw)
+        break;
         //break;
 
     case SUB_FRAME_SIMPLEROV_3:
